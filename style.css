@@ -1,0 +1,61 @@
+/* --- هوية كابتندكس --- */
+:root {
+    --bg-dark: #1A202C;
+    --bg-card: #2D3748;
+    --primary-accent: #38B2AC; /* اللون الأزرق السماوي الجديد */
+    --secondary-accent: #319795; /* لون أغمق للهوفر */
+    --danger-glow: #E53E3E; /* لون التوهج الأحمر للتنبيهات */
+    --text-light: #E2E8F0;
+    --text-muted: #A0AEC0;
+    --border-color: #4A5568;
+    --font-family: 'Tajawal', sans-serif;
+}
+
+/* --- الإعدادات العامة وقالب الصفحات --- */
+body { font-family: var(--font-family); background-color: var(--bg-dark); color: var(--text-light); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+.auth-wrapper { width: 100%; max-width: 400px; padding: 20px; }
+.auth-card { background-color: var(--bg-card); border-radius: 8px; padding: 32px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); position: relative; }
+header.auth-header { text-align: center; margin-bottom: 24px; }
+.logo { height: 30px; margin-bottom: 16px; }
+header.auth-header h2 { font-size: 24px; font-weight: 700; margin: 0; }
+footer.auth-footer { text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 12px; }
+footer.auth-footer p { margin: 4px 0; }
+.ip-notice { font-size: 10px; }
+.legal-container { max-width: 800px; }
+.legal-container h1 { font-size: 2rem; }
+.legal-container h3 { color: var(--primary-accent); margin-top: 30px; }
+.legal-container p, .legal-container li { color: var(--text-muted); line-height: 1.8; }
+.close-button { position: absolute; top: 15px; left: 20px; font-size: 2.5rem; color: var(--text-muted); text-decoration: none; line-height: 1; transition: color 0.2s; }
+.close-button:hover { color: var(--text-light); }
+
+/* --- نظام التبويبات --- */
+.tabs { display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 24px; }
+.tab-link { font-family: var(--font-family); background: none; border: none; color: var(--text-muted); padding: 10px 16px; cursor: pointer; font-size: 16px; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s ease-in-out; }
+.tab-link.active { color: var(--text-light); border-bottom-color: var(--primary-accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* --- النماذج والحقول --- */
+form { display: flex; flex-direction: column; gap: 16px; }
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select { font-family: var(--font-family); width: 100%; background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-light); padding: 12px; border-radius: 6px; font-size: 16px; box-sizing: border-box; transition: border-color 0.2s ease-in-out; }
+input:focus, select:focus { outline: none; border-color: var(--primary-accent); }
+button[type="submit"] { font-family: var(--font-family); background-color: var(--primary-accent); color: var(--text-light); border: none; padding: 12px; border-radius: 6px; font-size: 16px; font-weight: 500; cursor: pointer; transition: background-color 0.2s ease-in-out; }
+button[type="submit"]:hover { background-color: var(--secondary-accent); }
+.terms-agreement { display: flex; align-items: center; gap: 8px; }
+.terms-agreement label { font-size: 14px; color: var(--text-muted); }
+.terms-agreement a { color: var(--primary-accent); text-decoration: none; }
+.terms-agreement a:hover { text-decoration: underline; }
+input[type="checkbox"] { accent-color: var(--primary-accent); }
+
+/* --- أداة الإخفاء القوية --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- نافذة التنبيه المخصصة --- */
+#custom-alert { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.6); display: none; justify-content: center; align-items: center; z-index: 1000; }
+#custom-alert.flex { display: flex; }
+.alert-content { background-color: var(--bg-card); color: var(--text-light); padding: 20px; border-radius: 8px; text-align: center; width: 90%; max-width: 350px; border: 2px solid var(--danger-glow); box-shadow: 0 0 20px var(--danger-glow); }
+.alert-header { font-weight: 700; font-size: 18px; margin-bottom: 15px; color: var(--danger-glow); }
+#alert-message { margin: 0; margin-bottom: 20px; line-height: 1.6; }
+#alert-close { font-family: var(--font-family); background-color: var(--danger-glow); color: white; border: none; padding: 10px 25px; border-radius: 6px; cursor: pointer; }
